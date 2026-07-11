@@ -1,90 +1,185 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>האתר לדוגמא</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>האתר לדוגמא</title>
+<style>
+  :root {
+    --paper: #F0EEE9;
+    --ink: #1A1A17;
+    --muted: #6B6860;
+    --line: #D9D5CC;
+    --accent: #2647FF;
+    --accent-ink: #FFFFFF;
+    --live: #1F9D5B;
+  }
 
-    body {
-      font-family: "Segoe UI", "Rubik", "Assistant", Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #fff;
-      text-align: center;
-      padding: 1rem;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131318;
+      --ink: #ECEAE3;
+      --muted: #9A968C;
+      --line: #2A2A31;
+      --accent: #6E86FF;
+      --accent-ink: #0B0B10;
+      --live: #45D688;
     }
+  }
 
-    .card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 24px;
-      padding: 3rem 2.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      max-width: 500px;
-      width: 100%;
-    }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
 
-    .wave {
-      font-size: 4rem;
-      display: inline-block;
-      animation: wave 2s ease-in-out infinite;
-      transform-origin: 70% 70%;
-    }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Assistant", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    @keyframes wave {
-      0%, 60%, 100% { transform: rotate(0deg); }
-      10%, 30% { transform: rotate(14deg); }
-      20% { transform: rotate(-8deg); }
-      40% { transform: rotate(-4deg); }
-      50% { transform: rotate(10deg); }
-    }
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+  }
 
-    h1 {
-      font-size: 2rem;
-      margin: 1rem 0 0.75rem;
-      line-height: 1.4;
-    }
+  header { padding: 1.75rem 0; }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--live);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); }
+    70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--live) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 0%, transparent); }
+  }
 
-    p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      line-height: 1.6;
-    }
+  main { display: flex; align-items: center; }
+  .hero { padding: clamp(2rem, 8vh, 5rem) 0; max-width: 40ch; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 12vw, 6.5rem);
+    line-height: 0.95;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 .wave {
+    display: inline-block;
+    transform-origin: 75% 80%;
+    animation: wave 2.6s ease-in-out infinite;
+  }
+  @keyframes wave {
+    0%, 65%, 100% { transform: rotate(0deg); }
+    70%  { transform: rotate(16deg); }
+    78%  { transform: rotate(-8deg); }
+    86%  { transform: rotate(12deg); }
+    94%  { transform: rotate(-4deg); }
+  }
+  .lead {
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .btn {
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
 
-    .btn {
-      display: inline-block;
-      margin-top: 1.75rem;
-      padding: 0.75rem 2rem;
-      background: #fff;
-      color: #764ba2;
-      text-decoration: none;
-      font-weight: 600;
-      border-radius: 50px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+  footer {
+    padding: 1.5rem 0 1.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  footer .bar { align-items: baseline; }
 
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    }
-  </style>
+  a:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot, h1 .wave { animation: none; }
+  }
+</style>
 </head>
 <body>
-  <main class="card">
-    <span class="wave">👋</span>
-    <h1>שלום, אני האתר לדוגמא</h1>
-    <p>זהו דף נחיתה פשוט להדגמה. נעים להכיר!</p>
-    <a class="btn" href="#">בואו נתחיל</a>
+  <header>
+    <div class="wrap bar">
+      <span class="brand">example.site</span>
+      <span class="live"><span class="dot" aria-hidden="true"></span> חי · דמו</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <span class="eyebrow">דף נחיתה לדוגמא</span>
+        <h1>שלום <span class="wave" aria-hidden="true">👋</span><br>אני האתר לדוגמא</h1>
+        <p class="lead">זהו דף פשוט להדגמה — בלי תוכן אמיתי, רק כדי להראות איך זה נראה כשהכל במקום.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">בואו נתחיל</a>
+          <a class="btn btn-ghost" href="#">קצת עלינו</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap bar">
+      <span>נבנה כהדגמה</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
 </body>
 </html>
